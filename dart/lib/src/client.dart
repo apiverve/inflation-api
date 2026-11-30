@@ -49,7 +49,7 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/inflation?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [country] (required) - ISO 2-letter country code (e.g., US, GB, JP, DE, BR) [minLength: 2, maxLength: 2]
+/// * [country] (required) - ISO 2-letter or 3-letter country code (e.g., US, USA, GB, JP, DE, BR). UK is accepted for GB [minLength: 2, maxLength: 3]
 /// * [year] - The year to retrieve data for. Defaults to the most recent year with published data for that country (usually one to two years behind). [min: 1960, max: 2030]
 /// * [changes] - Include the previous year's rate, the change from it, and the 5-year average, high, low and CPI rise
 class InflationClient {
@@ -59,7 +59,7 @@ class InflationClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'country': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 2),
+    'country': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 3),
     'year': ValidationRule(type: 'integer', required: false, min: 1960, max: 2030),
     'changes': ValidationRule(type: 'boolean', required: false),
   };
