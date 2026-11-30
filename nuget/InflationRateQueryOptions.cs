@@ -11,7 +11,7 @@ namespace APIVerve.API.InflationRate
     public class InflationRateQueryOptions
     {
         /// <summary>
-        /// ISO 2-letter country code (e.g., US, GB, JP, DE, BR)
+        /// ISO 2-letter or 3-letter country code (e.g., US, USA, GB, JP, DE, BR). UK is accepted for GB
         /// </summary>
         [JsonProperty("country")]
         public string Country { get; set; }
