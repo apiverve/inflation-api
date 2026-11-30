@@ -34,7 +34,9 @@ paths:
           schema:
             type: string
           required: true
-          description: ISO 2-letter country code (e.g., US, GB, JP, DE, BR)
+          description: >-
+            ISO 2-letter or 3-letter country code (e.g., US, USA, GB, JP, DE,
+            BR). UK is accepted for GB
           example: US
         - name: year
           in: query
